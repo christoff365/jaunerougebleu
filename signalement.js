@@ -44,7 +44,7 @@ function ouvrirSignalementZone(nom, ids) {
 .sig-dlg textarea{min-height:120px;resize:vertical}
 .sig-dlg textarea:focus,.sig-dlg input:focus{outline:3px solid #1C3F9E;outline-offset:1px}
 .sig-ctx{background:#faf7f2;border-left:3px solid #C9A84C;padding:8px 10px}
-.sig-piege{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
+.sig-piege{position:absolute!important;width:1px!important;height:1px!important;margin:0!important;opacity:0;overflow:hidden;clip-path:inset(50%);pointer-events:none} /* case piège : invisible, sans décaler la page (même en arabe) */
 .sig-rgpd{font-size:12px!important;color:#666!important;margin-top:12px!important}
 .sig-rgpd a{color:#1C3F9E}
 .sig-etat{font-weight:600;min-height:1em}
@@ -111,6 +111,14 @@ function sigPage() {
   return [pg ? pg.id.replace(/^pg-/, '') : '', titre ? titre.textContent.trim() : document.title].filter(Boolean).join(' · ');
 }
 
+// Envoi d'un message à l'association par Web3Forms (aussi utilisé par avis.js) ; renvoie une promesse qui échoue en cas d'erreur
+function envoyerWeb3Forms(champs) {
+  const donnees = Object.assign({ access_key: SIG_CLE, from_name: 'Site Jaune-Rouge-Bleu' }, champs);
+  return fetch('https://api.web3forms.com/submit', {
+    method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(donnees)
+  }).then(r => r.json()).then(r => { if (!(r && r.success)) throw new Error(r && r.message); return r; });
+}
+
 function envoyerSignalement() {
   const d = document.getElementById('sig-dlg');
   const msg = d.querySelector('#sig-msg'), mail = d.querySelector('#sig-mail');
@@ -126,9 +134,7 @@ function envoyerSignalement() {
   if (d.querySelector('#sig-piege').checked) { fini(); return; } // robot : rien n'est envoyé
   btn.disabled = true; etat.className = 'sig-etat'; etat.textContent = 'Envoi en cours…';
   const donnees = {
-    access_key: SIG_CLE,
     subject: 'Signalement d\'erreur — Jaune-Rouge-Bleu',
-    from_name: 'Site Jaune-Rouge-Bleu',
     'Message': texte,
     [sigGenre === 'texte' ? 'Passage' : 'Œuvre']: sigOeuvre || '—',
     'Page': sigPage(),
@@ -136,11 +142,7 @@ function envoyerSignalement() {
     'Langue du site': (typeof langue === 'string' ? langue : 'fr')
   };
   if (mail.value.trim()) donnees.email = mail.value.trim();
-  fetch('https://api.web3forms.com/submit', {
-    method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(donnees)
-  }).then(r => r.json()).then(r => {
-    if (r && r.success) fini(); else throw new Error(r && r.message);
-  }).catch(() => {
+  envoyerWeb3Forms(donnees).then(fini).catch(() => {
     btn.disabled = false; etat.className = 'sig-etat err';
     etat.textContent = 'L\'envoi n\'a pas fonctionné. Vérifiez votre connexion et réessayez un peu plus tard.';
   });

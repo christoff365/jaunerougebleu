@@ -2,7 +2,8 @@
 # Décrit les formulaires qui permettent de modifier le site :
 # - « Expositions » : les expositions spéciales, enregistrées dans expositions.json ;
 # - « Expositions des mouvements » : une exposition par mouvement de l'onglet Mouvements, dans mouvements.json ;
-# - « Collection du générateur » : les œuvres du générateur d'exposition, enregistrées dans collection.json.
+# - « Collection du générateur » : les œuvres du générateur d'exposition, enregistrées dans collection.json ;
+# - « Témoignages des visiteurs » : les avis choisis pour les pages Bien-être et Accessibilité, dans temoignages.json.
 # Le site lit ces fichiers à chaque visite.
 
 # Médiathèque : tout le dossier images/ (sous-dossiers collection, expositions, oeuvres)
@@ -392,3 +393,24 @@ content:
       - name: sensible
         label: "Image sensible (violence, nudité…) : floutée jusqu'à ce que le visiteur choisisse de la voir"
         type: boolean
+
+  - name: temoignages
+    label: Témoignages des visiteurs (pages Bien-être et Accessibilité)
+    type: file
+    path: temoignages.json
+    format: json
+    list: true
+    fields:
+      - name: partie
+        label: Page où le témoignage s'affiche
+        type: select
+        required: true
+        options:
+          values: [Bien-être, Accessibilité]
+      - name: texte
+        label: "Texte du témoignage (seulement les avis dont l'auteur a coché « J'accepte que mon avis soit publié »)"
+        type: text
+        required: true
+      - name: prenom
+        label: "Prénom ou initiales, tels que donnés par la personne (facultatif)"
+        type: string

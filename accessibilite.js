@@ -118,12 +118,13 @@ function creerFenetreAcces() {
           <p class="vibe-note" id="am-vibe-note"></p></div>
       </div>
     </div>
+    <div class="acc-avis" id="am-avis"></div>
   </div>`;
   document.body.appendChild(d);
   d.addEventListener('keydown', e => {
     if (e.key === 'Escape') { e.preventDefault(); fermerAcces(); }
     if (e.key === 'Tab') { // le focus reste dans la fenêtre
-      const f = [...d.querySelectorAll('button,a[href],[tabindex="-1"]')].filter(x => x.offsetParent !== null);
+      const f = [...d.querySelectorAll('button,a[href],textarea,[tabindex="-1"]')].filter(x => x.offsetParent !== null);
       if (!f.length) return; const premier = f[0], dernier = f[f.length - 1];
       if (e.shiftKey && document.activeElement === premier) { e.preventDefault(); dernier.focus(); }
       else if (!e.shiftKey && document.activeElement === dernier) { e.preventDefault(); premier.focus(); }
@@ -154,6 +155,8 @@ function ouvrirAcces(n, bouton) {
   img.onerror = () => { if (img.crossOrigin) { img.removeAttribute('crossorigin'); img.src = o.image; } else accAnalyser(null, o); };
   if (/^https?:/.test(o.image) && !o.image.startsWith(location.origin)) img.crossOrigin = 'anonymous'; else img.removeAttribute('crossorigin');
   img.src = o.image;
+  // Avis rapide (avis.js) sur les outils d'accessibilité de cette œuvre
+  $('am-avis').innerHTML = typeof avisRapideHTML === 'function' ? avisRapideHTML('acc', [o.titre, o.artiste].filter(Boolean).join(', '), 'Ces outils vous ont-ils été utiles pour cette œuvre ?') : '';
   const m = $('acc-modal'); m.hidden = false; document.body.classList.add('acc-ouverte');
   setTimeout(() => $('am-titre').focus(), 30);
 }

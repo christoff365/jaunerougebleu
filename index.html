@@ -683,6 +683,66 @@ html.diapo-ouvert,html.diapo-ouvert body{overflow:hidden}
 }
 @media(prefers-reduced-motion:reduce){.diapo-diap,.diapo-prog span{transition:none}}
 
+/* ACCROCHE DES PAGES BIEN-ÊTRE ET ACCESSIBILITÉ, ÉTAPES, « POUR QUI ? », AVIS ET TÉMOIGNAGES (avis.js) */
+.invite{margin:0 0 22px;padding:20px 22px;border-radius:8px;background:linear-gradient(135deg,#fff8e1,#f3f8ef);border:1px solid #e6dcc8}
+.invite-acc{background:linear-gradient(135deg,#eaf1fb,#eef7f2)}
+.invite-promesse{font-family:'Cormorant Garamond',serif;font-size:24px;line-height:1.35;color:#111;margin:0 0 14px}
+.invite-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.invite-btn{background:#111;color:#fff;border:2px solid #111;border-radius:6px;font:inherit;font-size:16px;font-weight:600;padding:10px 20px;cursor:pointer}
+.invite-btn:hover,.invite-btn:focus-visible{background:#C9A84C;border-color:#C9A84C;color:#111}
+.invite-avis{color:#1C3F9E;font-weight:600;font-size:15px}
+.etapes{list-style:none;margin:0 0 22px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.etapes li{background:#fff;border:1px solid #e0d5c0;border-radius:6px;padding:14px 16px;display:flex;flex-direction:column;gap:4px;position:relative;padding-inline-start:54px}
+.etape-n{position:absolute;inset-inline-start:14px;top:14px;width:28px;height:28px;border-radius:50%;background:#C9A84C;color:#111;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px}
+.etapes b{font-size:15px;color:#111}.etapes li>span:last-child{font-size:13px;color:#555;line-height:1.5}
+.pour-qui{margin:0 0 26px}
+.pour-qui ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.pour-qui li{background:#faf6ee;border:1px solid #e6dcc8;border-radius:999px;padding:6px 14px;font-size:14px;color:#333}
+.pour-qui-aa{font-size:13px;color:#555;margin:10px 0 0}
+.avis-section,.temoignages-zone{margin-top:34px;padding-top:20px;border-top:4px solid #000}
+.avis-section h3,.temoignages-zone h3{font-family:'Cormorant Garamond',serif;font-size:26px;margin:0 0 8px;color:#111}
+.avis-intro{font-size:15px;color:#444;line-height:1.7;margin:0 0 14px;max-width:760px}
+.avis-form{max-width:760px;display:flex;flex-direction:column;gap:6px;position:relative}
+.avis-form>label,.avis-form legend,.avis-prenom label{font-size:14px;font-weight:600;color:#222;margin-top:10px}
+.avis-form fieldset{border:0;padding:0;margin:0}
+.avis-form textarea,.avis-form input[type=text]{width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:9px 10px;border:1px solid #bbb;border-radius:4px;background:#fff;color:#111}
+.avis-form textarea:focus,.avis-form input:focus-visible,.avis-rapide textarea:focus{outline:3px solid #1C3F9E;outline-offset:1px}
+.avis-emojis{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.avis-emojis label{display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;border:2px solid #e0d5c0;border-radius:8px;padding:6px 10px;min-width:72px;background:#fff}
+.avis-emojis label span[aria-hidden]{font-size:26px;line-height:1}
+.avis-emojis input{position:absolute;opacity:0;width:1px;height:1px}
+.avis-emojis label:has(input:checked){border-color:#C9A84C;background:#fff8e1}
+.avis-emojis label:has(input:focus-visible){outline:3px solid #1C3F9E;outline-offset:2px}
+.avis-mot{font-size:12px;color:#555}
+.avis-cases{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.avis-cases.avis-ligne{flex-direction:row;flex-wrap:wrap;gap:16px}
+.avis-cases label,.avis-publier{display:flex;align-items:flex-start;gap:8px;font-size:14px;color:#333;font-weight:400}
+.avis-cases input,.avis-publier input{width:18px;height:18px;margin:1px 0 0;accent-color:#C9A84C;flex-shrink:0}
+.avis-publier{margin-top:12px}
+.avis-note{font-size:12px;color:#666;line-height:1.6;margin:10px 0 4px}.avis-note a{color:#1C3F9E}
+.avis-btn{align-self:flex-start;background:#111;color:#fff;border:2px solid #111;border-radius:4px;font:inherit;font-size:15px;padding:9px 18px;cursor:pointer;margin-top:6px}
+.avis-btn:hover,.avis-btn:focus-visible{background:#C9A84C;border-color:#C9A84C;color:#111}
+.avis-btn:disabled{opacity:.5;cursor:wait}
+.avis-etat{font-weight:600;font-size:14px;min-height:1em;margin:4px 0 0}
+.avis-etat.ok{color:#1D7A4C}.avis-etat.err{color:#B3261E}
+.avis-rapide{margin:16px 0 4px;padding:12px 14px;background:#faf6ee;border:1px solid #e6dcc8;border-radius:6px}
+.avis-q{font-size:14px;font-weight:600;color:#222;margin:0}
+.avis-rapide .avis-emojis button{font-size:26px;line-height:1;background:#fff;border:2px solid #e0d5c0;border-radius:8px;padding:6px 10px;cursor:pointer}
+.avis-rapide .avis-emojis button[aria-pressed="true"]{border-color:#C9A84C;background:#fff8e1}
+.avis-rapide[data-envoi] .avis-emojis button{cursor:default}
+.avis-rapide[data-envoi] .avis-emojis button:not([aria-pressed="true"]){opacity:.45}
+.avis-suite{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.avis-suite[hidden]{display:none}
+.avis-suite label{font-size:13px;color:#444}
+.avis-suite textarea{width:100%;box-sizing:border-box;font:inherit;font-size:14px;padding:8px;border:1px solid #bbb;border-radius:4px}
+.acc-avis{padding:0 18px 18px}
+.temoignages{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.temoignage{margin:0;background:#fff;border:1px solid #e0d5c0;border-inline-start:4px solid #C9A84C;border-radius:6px;padding:14px 16px}
+.temoignage blockquote{margin:0;font-size:15px;line-height:1.7;color:#333;font-style:italic}
+.temoignage figcaption{margin-top:6px;font-size:13px;color:#7a6a45;font-weight:600}
+@media(max-width:600px){.invite-promesse{font-size:21px}.invite{padding:16px}}
+@media(min-width:1000px){.invite-promesse{font-size:28px}.etapes b{font-size:17px}.etapes li>span:last-child,.pour-qui li{font-size:15px}.avis-intro{font-size:17px}}
+
 /* ORDINATEUR : textes plus grands et pages plus larges (moins de blanc de chaque côté). Le bouton « Aa »
    (texte plus grand) agrandit encore de 20 %. */
 @media(min-width:1000px){
@@ -868,6 +928,20 @@ html.diapo-ouvert,html.diapo-ouvert body{overflow:hidden}
   <div class="wrap">
     <h2>Accessibilité universelle</h2>
     <p class="sub"><strong><span aria-hidden="true">👁️</span> Pour les aveugles & malvoyants :</strong> description audio de chaque œuvre.<br><strong><span aria-hidden="true">📳</span> Pour les sourds & malentendants :</strong> partition visuelle animée et vibrations au rythme de l'œuvre, à ressentir en tenant son téléphone (Android).</p>
+    <div class="invite invite-acc">
+      <p class="invite-promesse">Chaque œuvre du site peut s'écouter, se ressentir en vibrations ou se voir comme une partition. L'art, pour tous les sens.</p>
+      <div class="invite-actions"><button type="button" class="invite-btn" onclick="ecouterOeuvreAcc()"><span aria-hidden="true">▶</span> Écouter une œuvre</button>
+        <a class="invite-avis" href="#avis-acc" onclick="document.getElementById('avis-acc').scrollIntoView({behavior:'smooth'});return false;">Donner mon avis</a></div>
+    </div>
+    <ol class="etapes">
+      <li><span class="etape-n" aria-hidden="true">1</span><b>Choisissez une œuvre</b><span>ici, ou dans n'importe quelle exposition du site</span></li>
+      <li><span class="etape-n" aria-hidden="true">2</span><b>Écoutez-la</b><span>sa description audio, ou la musique de ses couleurs</span></li>
+      <li><span class="etape-n" aria-hidden="true">3</span><b>Ressentez son rythme</b><span>partition visuelle animée et vibrations du téléphone</span></li>
+    </ol>
+    <div class="pour-qui"><p class="ey">Pour qui ?</p>
+      <ul><li><span aria-hidden="true">👁️</span> Personnes aveugles et malvoyantes</li><li><span aria-hidden="true">📳</span> Personnes sourdes et malentendantes</li><li><span aria-hidden="true">👪</span> Familles et enfants</li><li><span aria-hidden="true">🏫</span> Enseignants, médiateurs et associations</li></ul>
+      <p class="pour-qui-aa">Besoin d'un texte plus grand, de plus de contraste ou d'une lecture à voix haute ? Utilisez le bouton « Aa » en haut de la page.</p>
+    </div>
     <p class="ey">Sélectionnez une œuvre</p>
     <div class="art-cards" id="art-cards">
       <div class="art-card on" role="button" tabindex="0" aria-pressed="true" onclick="pickArt(0,this)">
@@ -946,6 +1020,8 @@ html.diapo-ouvert,html.diapo-ouvert body{overflow:hidden}
     <p class="ey">Toutes les œuvres du site</p>
     <p class="sub">Chaque œuvre du site, dans les expositions comme dans le générateur et les séances de bien-être, a son bouton « Accessibilité » : description audio, musique des couleurs, partition visuelle et vibrations. En voici quelques-unes.</p>
     <div class="mini-grid" id="acc-autres"></div>
+    <section class="temoignages-zone" id="temoignages-acc" hidden></section>
+    <section class="avis-section" id="avis-acc" aria-label="Votre avis"></section>
   </div>
 </div>
 
@@ -955,6 +1031,19 @@ html.diapo-ouvert,html.diapo-ouvert body{overflow:hidden}
   <div class="wrap">
     <h2>Bien-être par l'art</h2>
     <p class="wb-revision"><b>Partie en révision.</b> L'espace Bien-être ne fonctionne pas encore toujours correctement : nous le revoyons et le perfectionnons. Merci de votre indulgence.</p>
+    <div class="invite invite-wb">
+      <p class="invite-promesse">Quelques minutes devant une œuvre pour souffler, ralentir et retrouver son calme, guidé pas à pas.</p>
+      <div class="invite-actions"><button type="button" class="invite-btn" onclick="pauseRapideWb()"><span aria-hidden="true">▶</span> Une pause de 2 minutes</button>
+        <a class="invite-avis" href="#avis-wb" onclick="document.getElementById('avis-wb').scrollIntoView({behavior:'smooth'});return false;">Donner mon avis</a></div>
+    </div>
+    <ol class="etapes">
+      <li><span class="etape-n" aria-hidden="true">1</span><b>Choisissez ce dont vous avez envie</b><span>vous apaiser, vous concentrer, ou simplement contempler</span></li>
+      <li><span class="etape-n" aria-hidden="true">2</span><b>Une œuvre vous est proposée</b><span>choisie pour ses couleurs, parmi les plus calmes du site</span></li>
+      <li><span class="etape-n" aria-hidden="true">3</span><b>Laissez-vous guider</b><span>respiration, musique douce et questions simples, à votre rythme</span></li>
+    </ol>
+    <div class="pour-qui"><p class="ey">Pour qui ?</p>
+      <ul><li><span aria-hidden="true">☕</span> Pour souffler, au travail ou à la maison</li><li><span aria-hidden="true">🏫</span> En classe, pour un moment de calme</li><li><span aria-hidden="true">🤝</span> En maison de retraite ou à l'hôpital, avec un accompagnant</li><li><span aria-hidden="true">🖼️</span> Pour découvrir l'art autrement</li></ul>
+    </div>
     <p class="sub">Séances de contemplation guidées pour explorer vos émotions à travers les œuvres du domaine public.</p>
     <p class="wb-expo">Pourquoi l'art et la nature font-ils du bien ? Découvrez l'exposition <button type="button" class="lien-btn" onclick="ouvrirExpo('Nature, art et bien-être')">Nature, art et bien-être</button> : trente-huit œuvres de vingt-neuf pays, et ce que disent les études scientifiques sur la santé, le bonheur et la longévité.</p>
     <div class="wb-avert"><p>Ces séances sont des moments de détente par l'art. Elles ne remplacent pas un accompagnement médical ou psychologique. Vous pouvez les arrêter à tout moment.</p>
@@ -1069,6 +1158,7 @@ html.diapo-ouvert,html.diapo-ouvert body{overflow:hidden}
               <label for="wb-emporte" class="wb-q">Qu'emportez-vous de cette séance ? Un mot, une couleur, une image…</label>
               <textarea class="jarea" id="wb-emporte" rows="2"></textarea>
               <p class="wb-suite"><span aria-hidden="true">→</span> <span id="wb-suite"></span></p>
+              <div class="avis-seance" id="avis-seance"></div>
               <button type="button" class="sig-lien" onclick="ouvrirSignalementZone('Bien-être · Fin de séance',['sv-h','wb-suite'])">Signaler une erreur dans ce texte</button>
               <div class="wb-actions"><button type="button" class="back-btn" onclick="enregistrerSeanceWb()"><span aria-hidden="true">✎</span> Enregistrer dans mon journal (sur cet appareil)</button>
                 <button type="button" class="lien-btn" onclick="afficherAideWb()">Besoin d'aide maintenant ?</button></div>
@@ -1078,6 +1168,8 @@ html.diapo-ouvert,html.diapo-ouvert body{overflow:hidden}
         </div>
       </div>
     </div>
+    <section class="temoignages-zone" id="temoignages-wb" hidden></section>
+    <section class="avis-section" id="avis-wb" aria-label="Votre avis"></section>
   </div>
 </div>
 
@@ -1210,11 +1302,13 @@ html.diapo-ouvert,html.diapo-ouvert body{overflow:hidden}
   </div>
 </footer>
 <!-- Traductions (anglais, espagnol, arabe) et moteur de traduction -->
-<script src="i18n.js?v=20261124c"></script>
+<script src="i18n.js?v=20261211a"></script>
 <!-- Formulaire « Signaler une erreur » (envoi par Web3Forms) -->
-<script src="signalement.js?v=20261124c"></script>
+<script src="signalement.js?v=20261211a"></script>
+<!-- Avis des visiteurs (pages Bien-être et Accessibilité) -->
+<script src="avis.js?v=20261211a"></script>
 <!-- Recherche en direct dans les catalogues ouverts des musées (domaine public) -->
-<script src="musees.js?v=20261124c"></script>
+<script src="musees.js?v=20261211a"></script>
 <script>
 const ART = [
   { img:"images/oeuvres/grande-vague-hokusai.jpg", credit:'Image : <a href="https://www.metmuseum.org/art/collection/search/45434" target="_blank" rel="noopener">The Metropolitan Museum of Art</a>, domaine public (Open Access)', name:"La Grande Vague de Kanagawa", meta:"Katsushika Hokusai · Japon · vers 1830-1832 · Metropolitan Museum of Art",
@@ -1703,6 +1797,8 @@ function pickArt(i,el){
   afficherValeurs(i); // tempo, tonalité… recalculés à partir des couleurs de la nouvelle œuvre
 }
 function stopSpeak(){if('speechSynthesis'in window)window.speechSynthesis.cancel();speaking=false;const b=document.getElementById('speak-btn');if(b)b.innerHTML='<span aria-hidden="true">▶</span> Écouter la description';}
+// Bouton « Écouter une œuvre » en haut de la page Accessibilité : montre l'œuvre choisie et lit sa description
+function ecouterOeuvreAcc(){const im=document.getElementById('big-img');if(im)im.scrollIntoView({behavior:'smooth',block:'center'});if(!speaking)doSpeak();}
 function doSpeak(){
   if(speaking){stopSpeak();return;}
   if(!('speechSynthesis'in window)){alert(t('Synthèse vocale non supportée dans ce navigateur.'));return;}
@@ -2267,10 +2363,10 @@ afficherValeurs(0);
 traduirePage();
 </script>
 <!-- Fenêtre Accessibilité de chaque œuvre et menu Affichage et lecture -->
-<script src="orchestre.js?v=20261124c"></script>
-<script src="accessibilite.js?v=20261124c"></script>
-<script src="diaporama.js?v=20261124c"></script>
+<script src="orchestre.js?v=20261211a"></script>
+<script src="accessibilite.js?v=20261211a"></script>
+<script src="diaporama.js?v=20261211a"></script>
 <!-- Séances de bien-être composées à la demande -->
-<script src="bienetre.js?v=20261124c"></script>
+<script src="bienetre.js?v=20261211a"></script>
 </body>
 </html>

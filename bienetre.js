@@ -249,6 +249,19 @@ function proposerOeuvres() {
   document.getElementById('wb-autres').hidden = false;
   wb.choix = null; document.getElementById('wb-go').disabled = true;
 }
+// Bouton « Une pause de 2 minutes » en haut de la page : simple contemplation, 2 minutes, première œuvre proposée
+function pauseRapideWb() {
+  initBienEtre();
+  const d = document.querySelector('#wb-durees .tag[data-d="120"]'); if (d) choisirDuree(d);
+  const c = document.querySelector('#wb-intentions .wb-card[data-i="contempler"]'); if (c) choisirIntention('contempler', c);
+  const debut = Date.now();
+  (function attendre() {
+    const o = wb.intention === 'contempler' && document.querySelector('#wb-choix .wb-oeuvre');
+    if (o) { o.click(); startWb(); document.getElementById('wb-sess').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+    if (Date.now() - debut < 10000) setTimeout(attendre, 300);
+    else document.getElementById('wb-choix').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  })();
+}
 function choisirOeuvreWb(n, el) {
   document.querySelectorAll('#wb-choix .wb-oeuvre').forEach(c => { c.classList.toggle('on', c === el); c.setAttribute('aria-pressed', c === el); });
   wb.choix = wb.pool[n]; document.getElementById('wb-go').disabled = false;
@@ -349,6 +362,10 @@ function finirSeanceWb() {
   document.getElementById('t-st').innerHTML = '<span aria-hidden="true">✓</span> Séance terminée';
   document.getElementById('t-btn').style.display = 'none'; document.getElementById('t-suivant').hidden = true;
   const fin = document.getElementById('after-sec'); fin.style.display = 'block';
+  // Avis rapide (avis.js) : l'œuvre et la durée seulement, jamais l'intention choisie (stress, deuil…), qui touche à la santé
+  const av = document.getElementById('avis-seance');
+  if (av && typeof avisRapideHTML === 'function' && wb.choix)
+    av.innerHTML = avisRapideHTML('wb', 'Séance « ' + (wb.choix.titre || '') + ' » · ' + (wb.duree ? wb.duree / 60 + ' min' : 'à mon rythme'), 'Cette séance vous a-t-elle été utile ?');
   fin.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' });
 }
 // « À mon rythme » : le visiteur passe lui-même à la consigne suivante
